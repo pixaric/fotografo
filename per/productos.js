@@ -1,9 +1,21 @@
-/* Reinier Foto | Catálogo de productos
-   Para añadir o editar productos, modifica únicamente el array PRODUCTOS.
-   available: true = Disponible | false = Agotado
-*/
+/*
+ * REINIER FOTO | CATÁLOGO DINÁMICO
+ * ------------------------------------------------------------
+ * Este archivo contiene los datos de los productos y el código
+ * que genera automáticamente las tarjetas y los filtros.
+ *
+ * Para gestionar el catálogo, edita PRODUCTOS. No necesitas
+ * modificar el HTML para cambiar nombres, precios o existencias.
+ * ------------------------------------------------------------
+ */
+
 const PRODUCTOS = [
-  {
+  
+  // ============================================================
+  // 1. IMANES
+  // Precio y disponibilidad de cada imán.
+  // ============================================================
+{
     "id": "imanes-01",
     "category": "imanes",
     "label": "Imán · Diseño 01",
@@ -48,7 +60,12 @@ const PRODUCTOS = [
     "placeholderTitle": "",
     "placeholderSubtitle": ""
   },
-  {
+  
+  // ============================================================
+  // 2. TARJETAS
+  // Tarjetas personalizadas para distintas ocasiones.
+  // ============================================================
+{
     "id": "tarjetas-01",
     "category": "tarjetas",
     "label": "Tarjeta · Diseño 01",
@@ -93,7 +110,12 @@ const PRODUCTOS = [
     "placeholderTitle": "",
     "placeholderSubtitle": ""
   },
-  {
+  
+  // ============================================================
+  // 3. PORTAFOTOS
+  // Cada modelo puede tener su propio precio.
+  // ============================================================
+{
     "id": "portafotos-01",
     "category": "portafotos",
     "label": "Portafotos · Diseño 01",
@@ -138,7 +160,13 @@ const PRODUCTOS = [
     "placeholderTitle": "",
     "placeholderSubtitle": ""
   },
-  {
+  
+  // ============================================================
+  // 4. COMUNIÓN
+  // Los diseños 02 y 03 conservan la vista provisional configurada.
+  // Para mostrar sus imágenes, cambia emptyPreview a false.
+  // ============================================================
+{
     "id": "comunión-01",
     "category": "comunión",
     "label": "Comunión · Diseño 01",
@@ -159,12 +187,12 @@ const PRODUCTOS = [
     "label": "Comunión · Diseño 02",
     "name": "Un recuerdo cercano",
     "description": "Consulta este modelo y las opciones de personalización disponibles.",
-    "image": "",
+    "image": "/per/comunión/2.png",
     "imageAlt": "",
     "price": "1,00 €",
     "available": true,
     "whatsappUrl": "https://wa.me/34684788438?text=Hola%20Reinier%2C%20quiero%20pedir%20el%20detalle%20de%20Comuni%C3%B3n%20Dise%C3%B1o%2002.",
-    "emptyPreview": true,
+    "emptyPreview": false,
     "placeholderTitle": "Diseño 02",
     "placeholderSubtitle": "Espacio para tu imagen"
   },
@@ -174,17 +202,22 @@ const PRODUCTOS = [
     "label": "Comunión · Diseño 03",
     "name": "Tu diseño favorito",
     "description": "Consulta este modelo y las opciones de personalización disponibles.",
-    "image": "",
+    "image": "/per/comunión/3.png",
     "imageAlt": "",
     "price": "1,00 €",
     "available": true,
     "whatsappUrl": "https://wa.me/34684788438?text=Hola%20Reinier%2C%20quiero%20pedir%20el%20detalle%20de%20Comuni%C3%B3n%20Dise%C3%B1o%2003.",
-    "emptyPreview": true,
+    "emptyPreview": false,
     "placeholderTitle": "Diseño 03",
     "placeholderSubtitle": "Espacio para tu imagen"
   }
 ];
 
+// ============================================================
+// 5. CONFIGURACIÓN DE CATEGORÍAS
+// ============================================================
+// La clave debe coincidir con el valor "category" de cada producto
+// y con data-product-grid / data-category-section del HTML.
 const CATEGORIAS = {
   imanes: "imanes",
   tarjetas: "tarjetas",
@@ -192,82 +225,219 @@ const CATEGORIAS = {
   "comunión": "comunión"
 };
 
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
+// ============================================================
+// 6. VALIDACIÓN DE DATOS
+// ============================================================
+// Comprueba identificadores, categorías y campos básicos para evitar
+// tarjetas incompletas o productos duplicados al ampliar el catálogo.
+function validarProductos(productos) {
+  const ids = new Set();
+
+  productos.forEach((producto, indice) => {
+    const numero = indice + 1;
+
+    if (!producto.id || ids.has(producto.id)) {
+      console.warn(`[Catálogo] ID vacío o duplicado en el producto ${numero}:`, producto);
+    } else {
+      ids.add(producto.id);
+    }
+
+    if (!Object.prototype.hasOwnProperty.call(CATEGORIAS, producto.category)) {
+      console.warn(`[Catálogo] Categoría no reconocida en ${producto.id || numero}:`, producto.category);
+    }
+
+    ["label", "name", "price"].forEach(campo => {
+      if (!producto[campo]) {
+        console.warn(`[Catálogo] Falta "${campo}" en ${producto.id || numero}.`);
+      }
+    });
+  });
 }
 
-function renderProduct(product) {
-  const soldOut = !product.available;
-  const preview = product.emptyPreview
-    ? `<div class="preview empty"><span>${escapeHTML(product.placeholderTitle || "Diseño")}<small>${escapeHTML(product.placeholderSubtitle || "Espacio para tu imagen")}</small></span></div>`
-    : `<div class="preview"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.imageAlt || product.name)}" loading="lazy" decoding="async"></div>`;
+// ============================================================
+// 7. SEGURIDAD: ESCAPAR TEXTO ANTES DE INSERTAR HTML
+// ============================================================
+// Evita que caracteres especiales de nombres o descripciones se interpreten
+// como etiquetas HTML. Mantén esta función al añadir nuevos campos de texto.
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, caracter => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[caracter]);
+}
 
-  const orderButton = soldOut
-    ? `<span class="btn is-disabled" aria-disabled="true">Producto agotado</span>`
-    : `<a class="btn" href="${escapeHTML(product.whatsappUrl)}" target="_blank" rel="noopener">Pedir este diseño ↗</a>`;
+// ============================================================
+// 8. CREACIÓN DE LA VISTA PREVIA DEL PRODUCTO
+// ============================================================
+// Si emptyPreview es true, se muestra el espacio provisional.
+// Si es false, se carga la imagen indicada en "image".
+function renderPreview(producto) {
+  if (producto.emptyPreview) {
+    return `
+      <div class="preview empty">
+        <span>
+          ${escapeHTML(producto.placeholderTitle || "Diseño")}
+          <small>${escapeHTML(producto.placeholderSubtitle || "Espacio para tu imagen")}</small>
+        </span>
+      </div>`;
+  }
 
   return `
-    <article class="product-card${soldOut ? " is-soldout" : ""}" data-category="${escapeHTML(product.category)}" data-stock="${soldOut ? "agotado" : "disponible"}">
-      <span class="stock-badge">${soldOut ? "Agotado" : "Disponible"}</span>
-      ${preview}
+    <div class="preview">
+      <img
+        src="${escapeHTML(producto.image)}"
+        alt="${escapeHTML(producto.imageAlt || producto.name)}"
+        loading="lazy"
+        decoding="async">
+    </div>`;
+}
+
+// ============================================================
+// 9. BOTÓN DE PEDIDO Y DISPONIBILIDAD
+// ============================================================
+// available: true muestra el enlace de WhatsApp.
+// available: false muestra "Producto agotado" y no permite hacer clic.
+function renderOrderButton(producto) {
+  if (!producto.available) {
+    return '<span class="btn is-disabled" aria-disabled="true">Producto agotado</span>';
+  }
+
+  return `
+    <a class="btn"
+       href="${escapeHTML(producto.whatsappUrl)}"
+       target="_blank"
+       rel="noopener">
+      Pedir este diseño ↗
+    </a>`;
+}
+
+// ============================================================
+// 10. TARJETA COMPLETA DE PRODUCTO
+// ============================================================
+// Reúne imagen, precio, nombre, descripción y disponibilidad.
+function renderProduct(producto) {
+  const agotado = producto.available !== true;
+
+  return `
+    <article
+      class="product-card${agotado ? " is-soldout" : ""}"
+      data-category="${escapeHTML(producto.category)}"
+      data-stock="${agotado ? "agotado" : "disponible"}">
+
+      <span class="stock-badge">${agotado ? "Agotado" : "Disponible"}</span>
+
+      ${renderPreview(producto)}
+
       <div class="product-info">
         <div class="product-meta">
-          <span class="product-meta-label">${escapeHTML(product.label)}</span>
-          <span class="inline-price">${escapeHTML(product.price)}</span>
+          <span class="product-meta-label">${escapeHTML(producto.label)}</span>
+          <span class="inline-price">${escapeHTML(producto.price)}</span>
         </div>
-        <h3>${escapeHTML(product.name)}</h3>
-        <p>${escapeHTML(product.description)}</p>
-        ${orderButton}
+
+        <h3>${escapeHTML(producto.name)}</h3>
+        <p>${escapeHTML(producto.description)}</p>
+
+        ${renderOrderButton(producto)}
       </div>
     </article>`;
 }
 
+// ============================================================
+// 11. GENERAR EL CATÁLOGO EN EL HTML
+// ============================================================
+// Construye las tarjetas por categoría y las inserta en cada rejilla.
+// DocumentFragment reduce las inserciones repetidas en el DOM.
 function renderCatalog() {
-  const fragments = new Map();
-  for (const category of Object.keys(CATEGORIAS)) {
-    fragments.set(category, document.createDocumentFragment());
-  }
+  const fragmentos = new Map();
 
-  for (const product of PRODUCTOS) {
-    const target = fragments.get(product.category);
-    if (!target) continue;
-    const template = document.createElement("template");
-    template.innerHTML = renderProduct(product).trim();
-    target.append(template.content.firstElementChild);
-  }
+  Object.keys(CATEGORIAS).forEach(categoria => {
+    fragmentos.set(categoria, document.createDocumentFragment());
+  });
 
-  for (const [category, fragment] of fragments) {
-    const grid = document.querySelector(`[data-product-grid="${CSS.escape(category)}"]`);
-    if (grid) grid.replaceChildren(fragment);
-  }
+  PRODUCTOS.forEach(producto => {
+    const fragmento = fragmentos.get(producto.category);
+
+    // Si la categoría no existe en la configuración, se omite el producto.
+    if (!fragmento) return;
+
+    const plantilla = document.createElement("template");
+    plantilla.innerHTML = renderProduct(producto).trim();
+
+    const tarjeta = plantilla.content.firstElementChild;
+    if (tarjeta) fragmento.appendChild(tarjeta);
+  });
+
+  fragmentos.forEach((fragmento, categoria) => {
+    // Busca la rejilla asociada a la categoría sin depender de CSS.escape().
+    const rejillas = document.querySelectorAll("[data-product-grid]");
+    const rejilla = Array.from(rejillas).find(
+      elemento => elemento.dataset.productGrid === categoria
+    );
+
+    if (rejilla) {
+      rejilla.replaceChildren(fragmento);
+    } else {
+      console.warn(`[Catálogo] No existe una rejilla HTML para "${categoria}".`);
+    }
+  });
 }
 
+// ============================================================
+// 12. FILTROS DE CATEGORÍAS
+// ============================================================
+// Los botones deben tener data-filter="todos" o el nombre de una categoría.
+// Cada sección HTML debe tener data-category-section con la misma categoría.
 function setupFilters() {
-  const buttons = document.querySelectorAll(".category-btn");
-  const sections = document.querySelectorAll("[data-category-section]");
+  const botones = document.querySelectorAll(".category-btn");
+  const secciones = document.querySelectorAll("[data-category-section]");
 
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      const selected = button.dataset.filter;
-      buttons.forEach(item => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
+  botones.forEach(boton => {
+    boton.addEventListener("click", () => {
+      const seleccion = boton.dataset.filter;
+
+      // Actualiza el estado visual y accesible de los botones.
+      botones.forEach(elemento => {
+        const activo = elemento === boton;
+        elemento.classList.toggle("active", activo);
+        elemento.setAttribute("aria-pressed", String(activo));
       });
 
-      sections.forEach(section => {
-        const visible = selected === "todos" || section.dataset.categorySection === selected;
-        section.hidden = !visible;
+      // Muestra todas las categorías o solamente la seleccionada.
+      secciones.forEach(seccion => {
+        const visible =
+          seleccion === "todos" ||
+          seccion.dataset.categorySection === seleccion;
+
+        seccion.hidden = !visible;
       });
     });
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+// ============================================================
+// 13. INICIALIZACIÓN
+// ============================================================
+// Espera a que el HTML esté listo, actualiza el año, valida los datos,
+// genera las tarjetas y activa los filtros.
+function iniciarCatalogo() {
+  const elementoAnio = document.getElementById("year");
+
+  if (elementoAnio) {
+    elementoAnio.textContent = new Date().getFullYear();
+  }
+
+  validarProductos(PRODUCTOS);
   renderCatalog();
   setupFilters();
-});
+}
+
+// Funciona tanto si el script se carga con defer como si se inserta al final
+// del documento. Evita esperar un evento que ya haya ocurrido.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarCatalogo, { once: true });
+} else {
+  iniciarCatalogo();
+}
