@@ -9,8 +9,14 @@
   <meta name="description" content="Recupera tus recuerdos con el servicio de restauración de fotografías antiguas de Reinier Fotos. Compara el antes y el después y solicita presupuesto.">
   <meta name="keywords" content="restauración de fotos antiguas, reparar fotografías, recuperar fotos dañadas, restauración fotográfica Tenerife">
   <meta name="author" content="Reinier Fotos">
-  <link rel="canonical" href="https://reinierfoto.es/restauracion.html">
-  <link rel="icon" href="/ima/favicon.png">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://reinierfoto.es/restauraci%C3%B3n/restauracion.html">
+  <link rel="icon" href="/ima/favicon.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Restauración de Fotografías | Reinier Fotos">
+  <meta property="og:description" content="Devuelve la vida a tus fotografías antiguas. Descubre nuestros trabajos de restauración.">
+  <meta property="og:url" content="https://reinierfoto.es/restauraci%C3%B3n/restauracion.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +25,8 @@
   <style>
     :root {
       --gold: #c9a45c;
-      --gold-light: #e4c785;
-      --black: #090909;
+      --gold-light: #e5cc91;
+      --black: #080808;
       --dark: #111111;
       --card: #171717;
       --text: #f5f2eb;
@@ -50,10 +56,19 @@
       text-decoration: none;
     }
 
-    /* NAVEGACIÓN */
+    img {
+      max-width: 100%;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    /* CABECERA */
     header {
       width: 100%;
-      background: rgba(9,9,9,.96);
+      background: rgba(8,8,8,.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -64,7 +79,7 @@
     .nav {
       max-width: 1200px;
       margin: auto;
-      padding: 15px 25px;
+      padding: 13px 25px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -75,11 +90,12 @@
       width: 135px;
       max-height: 65px;
       object-fit: contain;
+      display: block;
     }
 
     .back-link {
       color: var(--gold-light);
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 1px;
       text-transform: uppercase;
       transition: .3s;
@@ -98,8 +114,8 @@
       align-items: center;
       text-align: center;
       background:
-        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.91)),
-        url('/ima/restauracion-portada.jpg') center/cover no-repeat;
+        radial-gradient(ellipse at center, rgba(201,164,92,.12), transparent 60%),
+        linear-gradient(135deg, #111 0%, #080808 55%, #15120d 100%);
       border-bottom: 1px solid var(--border);
     }
 
@@ -109,15 +125,10 @@
 
     .eyebrow {
       color: var(--gold);
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 4px;
       text-transform: uppercase;
       margin-bottom: 18px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
     }
 
     h1 {
@@ -147,7 +158,10 @@
 
     /* BOTONES */
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       padding: 13px 25px;
       background: var(--gold);
       color: #111;
@@ -182,7 +196,9 @@
       margin-bottom: 18px;
     }
 
-    .intro h2 span {
+    .intro h2 span,
+    .service h2 span,
+    .contact h2 span {
       color: var(--gold);
     }
 
@@ -209,6 +225,10 @@
       margin-bottom: 12px;
     }
 
+    .section-heading h2 span {
+      color: var(--gold);
+    }
+
     .section-heading p {
       color: var(--muted);
       font-size: 14px;
@@ -224,7 +244,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       padding: 14px;
-      transition: .3s;
+      transition: border-color .3s, transform .3s;
     }
 
     .comparison-card:hover {
@@ -233,9 +253,7 @@
     }
 
     .comparison-title {
-      font-family: 'Playfair Display', serif;
       font-size: 21px;
-      font-weight: 500;
       margin: 5px 5px 15px;
     }
 
@@ -243,7 +261,7 @@
       color: var(--gold);
     }
 
-    /* COMPARADOR DE IMÁGENES */
+    /* COMPARADOR ANTES Y DESPUÉS */
     .comparison {
       --position: 50%;
       position: relative;
@@ -259,14 +277,18 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       position: absolute;
       inset: 0;
       pointer-events: none;
     }
 
+    /*
+      La fotografía original queda como fondo completo.
+      La restaurada se muestra a la derecha del deslizador.
+    */
     .comparison .after-image {
-      clip-path: inset(0 calc(100% - var(--position)) 0 0);
+      clip-path: inset(0 0 0 var(--position));
     }
 
     .comparison-label {
@@ -274,7 +296,7 @@
       top: 14px;
       z-index: 3;
       padding: 6px 12px;
-      background: rgba(0,0,0,.75);
+      background: rgba(0,0,0,.78);
       border: 1px solid rgba(201,164,92,.6);
       color: white;
       font-size: 10px;
@@ -291,7 +313,7 @@
       right: 12px;
     }
 
-    /* Línea y tirador */
+    /* Línea divisoria */
     .comparison-line {
       position: absolute;
       z-index: 4;
@@ -333,6 +355,7 @@
       opacity: 0;
       cursor: ew-resize;
       margin: 0;
+      touch-action: pan-y;
     }
 
     .comparison input[type="range"]:focus-visible {
@@ -375,10 +398,6 @@
       margin-bottom: 20px;
     }
 
-    .service h2 span {
-      color: var(--gold);
-    }
-
     .service p {
       color: var(--muted);
       font-size: 14px;
@@ -397,17 +416,13 @@
       margin-bottom: 15px;
     }
 
-    .contact h2 span {
-      color: var(--gold);
-    }
-
     .contact p {
       color: var(--muted);
       font-size: 14px;
       margin-bottom: 25px;
     }
 
-    /* PIE */
+    /* PIE DE PÁGINA */
     footer {
       border-top: 1px solid var(--border);
       padding: 30px 20px;
@@ -428,6 +443,33 @@
       margin-bottom: 15px;
       font-size: 13px;
       color: var(--gold-light);
+    }
+
+    /* WHATSAPP FLOTANTE */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,.4);
+      transition: transform .3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    .whatsapp-float svg {
+      width: 29px;
+      height: 29px;
+      fill: white;
     }
 
     /* RESPONSIVE */
@@ -473,35 +515,52 @@
       .comparison {
         aspect-ratio: 4 / 3;
       }
+
+      .comparison-handle {
+        width: 38px;
+        height: 38px;
+      }
+
+      .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+        width: 49px;
+        height: 49px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- =====================================
-       CABECERA Y MENÚ
-  ====================================== -->
+  <!-- CABECERA -->
   <header>
     <nav class="nav">
-
-      <a href="https://reinierfoto.es/" class="logo">
-        <img src="/RFOTO OK.png" alt="Reinier Fotos">
+      <a href="https://reinierfoto.es/" class="logo" aria-label="Volver a Reinier Fotos">
+        <img src="/ima/RFOTO OK BLANCO2.png" alt="Reinier Fotos">
       </a>
 
       <a href="https://reinierfoto.es/" class="back-link">
         ← Volver a la web
       </a>
-
     </nav>
   </header>
 
-
-  <!-- =====================================
-       PORTADA
-  ====================================== -->
+  <!-- PORTADA -->
   <section class="hero">
-
     <div class="hero-content">
 
       <div class="eyebrow">Reinier Fotos · Servicio fotográfico</div>
@@ -524,13 +583,9 @@
       </a>
 
     </div>
-
   </section>
 
-
-  <!-- =====================================
-       INTRODUCCIÓN
-  ====================================== -->
+  <!-- INTRODUCCIÓN -->
   <section class="intro">
 
     <div class="eyebrow">El valor de tus recuerdos</div>
@@ -548,30 +603,14 @@
 
   </section>
 
-
-  <!-- =====================================
-       GALERÍA DE RESTAURACIONES
-
-       PARA AÑADIR UNA NUEVA RESTAURACIÓN:
-
-       1. Copia una tarjeta completa.
-       2. Cambia las dos rutas de las imágenes.
-       3. Modifica el título y la descripción.
-       4. Mantén las clases y la estructura.
-
-       ANTES: imagen original.
-       DESPUÉS: imagen restaurada.
-
-       Puedes guardar tus imágenes, por ejemplo, en:
-       /ima/restauracion/
-  ====================================== -->
+  <!-- GALERÍA DE RESTAURACIONES -->
   <section class="gallery-section" id="galeria">
 
     <div class="section-heading">
 
       <div class="eyebrow">Nuestros trabajos</div>
 
-      <h2>Antes <span style="color:var(--gold)">&</span> Después</h2>
+      <h2>Antes <span>&</span> Después</h2>
 
       <p>
         Desliza la línea central para descubrir el resultado
@@ -580,13 +619,9 @@
 
     </div>
 
-
     <div class="comparison-grid">
 
-
-      <!-- =================================
-           RESTAURACIÓN 01
-      ================================== -->
+      <!-- RESTAURACIÓN 01 -->
       <article class="comparison-card">
 
         <h3 class="comparison-title">
@@ -600,15 +635,13 @@
             class="before-image"
             src="/restauración/ima/Image_20261025_0004.jpg"
             alt="Fotografía original antes de restaurar"
-            onerror="this.style.opacity='.15'"
           >
 
           <!-- IMAGEN RESTAURADA -->
           <img
             class="after-image"
             src="/restauración/ima/04.png"
-            alt="Fotografía después de restaurar"
-            onerror="this.style.opacity='.15'"
+            alt="Fotografía restaurada"
           >
 
           <span class="comparison-label label-before">ANTES</span>
@@ -633,16 +666,12 @@
         </p>
 
         <p class="comparison-description">
-          Ejemplo de restauración fotográfica. Sustituye estas
-          imágenes por tu fotografía original y su resultado.
+          Ejemplo de restauración fotográfica.
         </p>
 
       </article>
 
-
-      <!-- =================================
-           RESTAURACIÓN 02
-      ================================== -->
+      <!-- RESTAURACIÓN 02 -->
       <article class="comparison-card">
 
         <h3 class="comparison-title">
@@ -651,20 +680,16 @@
 
         <div class="comparison">
 
-          <!-- IMAGEN ORIGINAL -->
           <img
             class="before-image"
             src="/restauración/ima/Image_20261025_0006.jpg"
             alt="Fotografía original antes de restaurar"
-            onerror="this.style.opacity='.15'"
           >
 
-          <!-- IMAGEN RESTAURADA -->
           <img
             class="after-image"
             src="/restauración/ima/06.png"
-            alt="Fotografía después de restaurar"
-            onerror="this.style.opacity='.15'"
+            alt="Fotografía restaurada"
           >
 
           <span class="comparison-label label-before">ANTES</span>
@@ -695,10 +720,7 @@
 
       </article>
 
-
-      <!-- =================================
-           RESTAURACIÓN 03
-      ================================== -->
+      <!-- RESTAURACIÓN 03 -->
       <article class="comparison-card">
 
         <h3 class="comparison-title">
@@ -707,20 +729,16 @@
 
         <div class="comparison">
 
-          <!-- IMAGEN ORIGINAL -->
           <img
             class="before-image"
             src="/restauración/ima/Image_20261026_0007.jpg"
             alt="Fotografía original antes de restaurar"
-            onerror="this.style.opacity='.15'"
           >
 
-          <!-- IMAGEN RESTAURADA -->
           <img
             class="after-image"
             src="/restauración/ima/1507.png"
-            alt="Fotografía después de restaurar"
-            onerror="this.style.opacity='.15'"
+            alt="Fotografía restaurada"
           >
 
           <span class="comparison-label label-before">ANTES</span>
@@ -751,10 +769,7 @@
 
       </article>
 
-
-      <!-- =================================
-           RESTAURACIÓN 04
-      ================================== -->
+      <!-- RESTAURACIÓN 04 -->
       <article class="comparison-card">
 
         <h3 class="comparison-title">
@@ -763,20 +778,16 @@
 
         <div class="comparison">
 
-          <!-- IMAGEN ORIGINAL -->
           <img
             class="before-image"
             src="/restauración/ima/Image_20261026_0006.jpg"
             alt="Fotografía original antes de restaurar"
-            onerror="this.style.opacity='.15'"
           >
 
-          <!-- IMAGEN RESTAURADA -->
           <img
             class="after-image"
             src="/restauración/ima/1506.png"
-            alt="Fotografía después de restaurar"
-            onerror="this.style.opacity='.15'"
+            alt="Fotografía restaurada"
           >
 
           <span class="comparison-label label-before">ANTES</span>
@@ -808,13 +819,9 @@
       </article>
 
     </div>
-
   </section>
 
-
-  <!-- =====================================
-       INFORMACIÓN DEL SERVICIO
-  ====================================== -->
+  <!-- INFORMACIÓN DEL SERVICIO -->
   <section class="service">
 
     <div class="service-content">
@@ -841,10 +848,7 @@
 
   </section>
 
-
-  <!-- =====================================
-       CONTACTO WHATSAPP
-  ====================================== -->
+  <!-- CONTACTO WHATSAPP -->
   <section class="contact" id="contacto">
 
     <div class="eyebrow">Recupera tus recuerdos</div>
@@ -862,23 +866,22 @@
       href="https://wa.me/34684788438?text=Hola%2C%20quiero%20consultar%20sobre%20la%20restauraci%C3%B3n%20de%20una%20fotograf%C3%ADa."
       class="btn"
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
     >
       Solicitar presupuesto por WhatsApp
     </a>
 
   </section>
 
-
-  <!-- =====================================
-       PIE DE PÁGINA
-  ====================================== -->
+  <!-- PIE DE PÁGINA -->
   <footer>
 
     <div class="social">
-      <a href="https://www.instagram.com/reinier_foto/"
-         target="_blank"
-         rel="noopener">
+      <a
+        href="https://www.instagram.com/reinier_foto/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Instagram · @reinier_foto
       </a>
     </div>
@@ -890,40 +893,40 @@
 
   </footer>
 
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/34684788438"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.8L1 31l7.4-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.4-.2-.8-.4z"/>
+    </svg>
+  </a>
 
-  <!-- =====================================
-       JAVASCRIPT
-       FUNCIONAMIENTO DE LOS DESLIZADORES
-  ====================================== -->
+  <!-- JAVASCRIPT -->
   <script>
-
-    // Inicializar todos los comparadores de la página
+    // Inicializar todos los comparadores de forma independiente.
     document.querySelectorAll('.comparison').forEach(comparison => {
 
       const slider = comparison.querySelector('input[type="range"]');
 
-      // Actualizar la posición de la imagen restaurada
       function updateComparison() {
-
         const position = slider.value + '%';
-
         comparison.style.setProperty('--position', position);
-
       }
 
-      // Escuchar el movimiento del deslizador
       slider.addEventListener('input', updateComparison);
 
-      // Posición inicial
+      // Posición inicial del comparador.
       updateComparison();
-
     });
 
-
-    // Actualizar automáticamente el año del pie de página
+    // Año automático en el pie de página.
     document.getElementById('year').textContent =
       new Date().getFullYear();
-
   </script>
 
 </body>
